@@ -1,0 +1,11 @@
+.envs/
+.venv/
+runs/
+*.egg-info/
+__pycache__/
+data/build.out
+build/
+.ruff_cache/
+data/revision/
+data/piloto/revision/
+.idea/

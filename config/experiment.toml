@@ -1,0 +1,29 @@
+# Configuración del experimento (rutas relativas a la raíz del proyecto).
+repo = "../pylint"            # clon de https://github.com/pylint-dev/pylint
+tasks_file = "data/tasks.jsonl"                    # tareas validadas (pasos 1-3 de la selección)
+experiment_tasks = "data/experiment_tasks.jsonl"   # las que superan la revisión (paso 4): las del experimento
+runs_dir = "runs"
+envs_dir = ".envs"
+samples = 5                   # muestras por tarea y condición (Pass@1 y Pass@5)
+seed = 0
+
+[model]
+model = "claude-opus-5-5"     # versión fijada
+max_turns = 30
+timeout_s = 900
+
+[harness]
+max_iterations = 3            # rondas de corrección guiadas por los sensores
+sensors = ["patch_sanity", "syntax", "ruff", "symbols", "pylint_self", "related_tests"]
+related_tests_timeout_s = 600
+
+[human]
+escalate_after_failed_iterations = 2
+escalate_on_sensors = ["related_tests", "symbols"]
+max_interventions = 1
+
+[carbon]
+# PENDIENTE: sustituir por factores con referencia publicada antes del experimento.
+wh_per_1k_output_tokens = 1.0
+wh_per_1k_input_tokens = 0.05
+grid_g_co2_per_kwh = 150.0

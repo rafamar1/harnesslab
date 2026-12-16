@@ -1,0 +1,13 @@
+uv 0.13.9 (Homebrew 2026-11-17 aarch64-apple-darwin)
+git version 2.45.0
+2.1.330 (Claude Code)
+python 3.13.18
+claude-agent-sdk 0.2.187
+pytest 9.2.0
+ruff 0.17.6
+matplotlib 3.11.2
+27.0.1
+      Model Name: MacBook Pro
+      Model Identifier: MacBookPro18,3
+      Chip: Apple M1 Pro
+      Memory: 16 GB

@@ -1,0 +1,211 @@
+﻿commit,fecha,titulo,issues,ficheros_codigo,bloques,lineas,resultado,paso,motivo
+f1e511a21a29e3d8023e3fc1d30efa3056099088,2026-09-01,[pre-commit.ci] pre-commit autoupdate (#11373),,,,,descartada,1,commit automático
+b99a594da39806f0af75981958d2521274e699f8,2026-09-03,Fix pyreverse crash for uninferable named classes (#11184),,pylint/pyreverse/diadefslib.py,,,descartada,1,no cierra ninguna issue
+dc94b82e2710e13986bf60eab302f213f84c2b1e,2026-09-06,Implement chained comparison improvements and related checks (#7611),,pylint/checkers/refactoring/refactoring_checker.py pylint/graph.py,,,descartada,1,no cierra ninguna issue
+a2e70a2a200a1204584153ddaa39bfd3278473ad,2026-09-06,Document how to run the pre-commit hook only on pre-push (#11385),#9924,,,,descartada,1,no cambia código de pylint/
+eb844227585a4b93a4d078f3e553b9b5c5dcc361,2026-09-06,Fix the ruff failure that keeps pre-commit.ci red on main (#11389),,pylint/checkers/format.py pylint/graph.py,,,descartada,1,no cambia tests/
+92b631fac22e503e9520fb5280929499b6787093,2026-09-06,Ignore collections.abc.Callable and Buffer in too-many-ancestors (#11358),,pylint/checkers/design_analysis.py,,,descartada,1,no cierra ninguna issue
+5e00da601a4c14f8321494db4dcdb4a9e42e92d7,2026-09-06,Fix a crash in unnecessary-default-type-args for an empty tuple subscript (#11375),#11357,pylint/extensions/typing.py,1,1,válida,,"1 F2P, 0 P2P"
+4f303f68eb7e08474786c47f4c3e0672dac3d886,2026-09-06,Fix unnecessary-direct-lambda-call when the lambda supplies a class-body scope (#11337),,pylint/checkers/lambda_expressions.py,,,descartada,1,no cierra ninguna issue
+5f86c2dd738bf340ad6088455ef97ace664cebbe,2026-09-06,Clarify the target of no-else elif suggestions (#11362),#9274,pylint/checkers/refactoring/refactoring_checker.py,1,2,válida,,"4 F2P, 0 P2P"
+9d0dd1d9d0e4f35e5d6c7ae4da02f179f4748b0b,2026-09-06,Improve py-version guidance for multi-version projects (#11366),,,,,descartada,1,no cambia código de pylint/
+af3930e1307c5a9474236b66527b0ee6f2a3b3fc,2026-09-06,Bump the github-actions group across 1 directory with 3 updates (#11388),,pylint/checkers/format.py,,,descartada,1,commit automático
+68f02810f61f79a1342b0286be804514706259ea,2026-09-08,[pre-commit.ci] pre-commit autoupdate (#11397),,,,,descartada,1,commit automático
+fd4d32fe84ddca2579e0601bd5128ee15db3b34f,2026-09-12,tests: skip the symlink functional test on Windows (#11360),,,,,descartada,1,no cambia código de pylint/
+163b290623f1d8a9de54d78597e4e38aeec115dc,2026-09-12,Fix declare-non-slot false positives for ClassVar annotations (#11394),,pylint/checkers/classes/class_checker.py,,,descartada,1,no cierra ninguna issue
+0647f57b11a80fda17b243bd3faa17e57197143d,2026-09-12,Add Pyreverse primer (#10974),,pylint/testutils/_primer/comparator.py pylint/testutils/_primer/package_to_lint.py pylint/testutils/_primer/primer.py pylint/testutils/_primer/primer_comment.py pylint/testutils/_primer/primer_compare_command.py pylint/testutils/_primer/primer_configuration.py pylint/testutils/_primer/pyreverse_primer.py pylint/testutils/_primer/pyreverse_primer_command.py pylint/testutils/_primer/pyreverse_primer_compare_command.py pylint/testutils/_primer/pyreverse_primer_run_command.py pylint/testutils/_primer/pyreverse_primer_target.py,,,descartada,1,no cierra ninguna issue
+d03727c857ae2331a74bc35fd8027d88f4d46fb0,2026-09-12,Upgrade astroid to 4.3.1 (#11234),,,,,descartada,1,no cambia código de pylint/
+9d789cf613ee5ef4a72670a0e7fdac299269ddeb,2026-09-13,Use a parameter's default as the mode of an ``open`` call (#11415),,pylint/checkers/stdlib.py,,,descartada,1,no cierra ninguna issue
+7845f22c17ae79046e09e2c4ceb3fc58114cbc47,2026-09-13,Add regression tests for previously fixed open issues (#11043),,,,,descartada,1,no cambia código de pylint/
+3cc06885f91e42b39e15f050d6adf99d49f9fd42,2026-09-13,"Update towncrier requirement from <26,>=24.8 to >=24.8,<27 in the pip group (#11418)",,,,,descartada,1,commit automático
+a443dd3d86f32ed92a4dc7bdf817bcb34e0c39e4,2026-09-13,Fix bad-exception-cause false positive when the cause's bases are unknown (#11399),,pylint/checkers/exceptions.py,,,descartada,1,no cierra ninguna issue
+92bb20df67d625b1b125d50f6deb91d001dfba43,2026-09-13,Fix not-callable false positive for types.FunctionType (#11383),#7500,pylint/checkers/typecheck.py,1,4,válida,,"1 F2P, 0 P2P"
+ba5c0c79bc9c5f752404de96e4cde7e3aa684c82,2026-09-15,[pre-commit.ci] pre-commit autoupdate (#11426),,,,,descartada,1,commit automático
+5bfab1e72247cede9301829409a562f45ddaeb3f,2026-09-20,Bump the github-actions group with 3 updates (#11433),,,,,descartada,1,commit automático
+1ba4103715bf01dbc8e9a22b51dac341864751c4,2026-09-21,Fix false positive unnecessary-negation on dict view comparisons (#11434),#3668,pylint/checkers/refactoring/not_checker.py,2,9,válida,,"1 F2P, 0 P2P"
+387e4852c7afe33cbf84777558f851fc23cc3537,2026-09-22,[pre-commit.ci] pre-commit autoupdate (#11437),,,,,descartada,1,commit automático
+5b241f66318220e9ba7b21ca631fbfe8e77682ca,2026-09-23,Merge commit from fork,,pylint/lint/caching.py,,,descartada,1,commit automático
+91094f31556ed0f0982c51e014eef999c9daec97,2026-09-23,Fix block-scoped disable leaking into sibling elif/else blocks (#11429),#3136,pylint/checkers/refactoring/refactoring_checker.py,2,2,válida,,"1 F2P, 69 P2P"
+a5fc34cd0001b12bf9f67227f985d3cb415aafa9,2026-09-23,Fix a crash in method-hidden for methods named after a builtin (#11423),#8079 #11361,pylint/checkers/classes/class_checker.py,1,2,válida,,"1 F2P, 0 P2P"
+e98777a76ce7b84d599ca73f0ea47900c1fed3bc,2026-09-23,Fix false positive no-self-use when a method contains a nested method (#11431),#3705,pylint/extensions/no_self_use.py,4,4,descartada,2,4 bloques de cambio
+7ab05843da31997790e164f2896a6708034923ba,2026-09-23,Fix crash on failed attribute inference (#11372),,pylint/checkers/typecheck.py,,,descartada,1,no cierra ninguna issue
+41ab7db4007f40bcade7c60a60931ae3b791d06b,2026-09-24,Add built-in JUnit XML reporter (#10985),#9143,pylint/lint/base_options.py pylint/reporters/__init__.py pylint/reporters/junit_reporter.py,4,167,descartada,2,edita 3 ficheros de código
+15a20fc18d1c695ce35103108fff7174996e4e73,2026-09-24,Escape characters XML cannot hold in the JUnit reporter,#11452,pylint/reporters/junit_reporter.py,3,18,descartada,3,sin FAIL_TO_PASS
+fa74d49a75d37813e627c372be405e441a5ea013,2026-09-24,Write the JUnit report as ASCII with character references,,pylint/reporters/junit_reporter.py,,,descartada,1,no cierra ninguna issue
+605a36ecce5cb44dd5c32b6a1e525356cdb8e1e4,2026-09-24,Take the `FORCE_COLOR` and `NO_COLOR` environment variables into account (#9128),#3995,pylint/lint/pylinter.py pylint/lint/run.py pylint/lint/utils.py pylint/reporters/__init__.py pylint/reporters/text.py,12,108,descartada,2,edita 5 ficheros de código
+d920e321cd61b2683f57cdb9c081eff30551ffdb,2026-09-24,Run two functional tests on PyPy again (#11455),,,,,descartada,1,no cambia código de pylint/
+0e3af28cc1f4e503cd86479e0f1006dbf3b8f2b3,2026-09-24,Fix no-value-for-parameter false negative when kwargs is inferable (#11002),#8785,pylint/checkers/typecheck.py,1,20,válida,,"2 F2P, 0 P2P"
+6b0ea66833a9fa98bfcb98988d8bc930ad406374,2026-09-25,New Checker for exhausted iterator in nested loops (#10570),,pylint/checkers/looping_iterator_checker.py,,,descartada,1,no cierra ninguna issue
+209ec5500375195be004cdbdc3d45822a5afafb1,2026-09-25,Fix false positive for missing-kwoa when **kwargs dict keys are inferable (#11215),#10029,pylint/checkers/typecheck.py,2,14,válida,,"1 F2P, 0 P2P"
+09c07a30b4ed1e93ce55a6dd761742b5abe8da83,2026-09-25,Skip regression_5408 on PyPy again (#11464),,,,,descartada,1,no cambia código de pylint/
+e0c78dab8c9ad7c93404666849745f76ee3ed84f,2026-09-26,Upgrade astroid to 4.3.2 (#11468),#11312,,,,descartada,1,no cambia código de pylint/
+3160d638485fa8d967b24e479ce0cd111bf87af6,2026-09-26,Fix looping-through-iterator false positive when the outer loop walks the same iterator (#11465),,pylint/checkers/looping_iterator_checker.py,,,descartada,1,no cierra ninguna issue
+3fe8a8eea278554d081ac1261d3668a39a7860fd,2026-09-26,Collect type annotations per module in import-private-name (#11467),#11466,pylint/extensions/private_import.py,1,7,válida,,"1 F2P, 5 P2P"
+71c4a0e704bddd137fef34bfd70ac331be818ff8,2026-09-27,Fix a crash with non-numeric slice bounds in for-loop value length check (#11474),,pylint/checkers/variables.py,,,descartada,1,no cierra ninguna issue
+39e618b13e82713eee73b8bcd7f66e21243b272e,2026-09-27,Bump the github-actions group with 4 updates (#11478),,,,,descartada,1,commit automático
+39e9fd45c0d25c54fcb4cc0b42ac1193ac775c66,2026-09-27,Perf: PyLinter._discover_files() skip traversal into ignored directories. (#11011),,pylint/lint/pylinter.py,,,descartada,1,no cierra ninguna issue
+4f263c11c3716ce7a004c2710ee5f525d970a1c8,2026-09-28,Fix access checks through called methods (#11456),,pylint/checkers/classes/class_checker.py,,,descartada,1,no cierra ninguna issue
+87351be2212274ffcdd2ddde90ed862540bafdcf,2026-09-28,Update OSS-Fuzz docs for Python 3.14 (#11485),,,,,descartada,1,no cambia código de pylint/
+b877d3b4a5144838b4f0503bbaf567b9553d5a0c,2026-09-28,Do not flag ungrouped imports inside OS platform guards (#11217),#10460,pylint/checkers/imports.py pylint/checkers/utils.py,3,21,descartada,2,edita 2 ficheros de código
+a9ebdf6199b790ee04095ac2fe41b91cc55348f8,2026-09-28,Add regression test for unsubscriptable-object FP on __class_getitem__ (#11487),#10360,,,,descartada,1,no cambia código de pylint/
+c741677c690e87620ea7a0e9ab59009b01c76221,2026-09-29,[pre-commit.ci] pre-commit autoupdate (#11488),,,,,descartada,1,commit automático
+68366cb7a323b781ed48c3e9e9d00650da7fd611,2026-09-29,Fix false positive for `unnecessary-lambda` when variable is reassigned or deleted (#11476),,pylint/checkers/base/basic_checker.py pylint/checkers/utils.py,,,descartada,1,no cierra ninguna issue
+9144956341a5fc9987cd84e7c2332f65d7d51a42,2026-09-29,Fix a crash in import-private-name on attribute access rooted at a non-Name node (#11481),#11479,pylint/extensions/private_import.py,1,2,válida,,"1 F2P, 0 P2P"
+92bb7babb4856ddd8e3beac166cad964fdb0555a,2026-09-29,"Bump pylint to 4.1.0, update changelog",,pylint/__pkginfo__.py,,,descartada,1,commit automático
+729f7e33649c312aedfec049d0a265446f7b02bf,2026-09-29,Upgrade the version to 4.2.0-dev0 following 4.1.0 release,,pylint/__pkginfo__.py,,,descartada,1,no cambia tests/
+06ad7b63cda3916aaf437e375a2bbabcbc79e734,2026-09-29,Only pin the unreleased dill for the tests (#11497),,,,,descartada,1,no cambia código de pylint/
+1cafd4d2cc42a0cd9569862be6e7c193fc9f5bb7,2026-09-30,Fix crash (F0002) on call whose class lookup raises InferenceError (#11492) (#11504),,pylint/checkers/typecheck.py,,,descartada,1,no cierra ninguna issue
+8e75f579113a0e774d0eab2d5fee4354a56664a8,2026-09-30,Upgrade astroid to 4.3.3 (#11508),#2621 #11491,,,,descartada,1,no cambia código de pylint/
+ce931fafc45a0370ee6da5bbc0d47d01b340eca4,2026-10-02,Fix TypeError crash on metaclass with lineno-less name binding (#11511) (#11512),#11511,pylint/checkers/variables.py,1,11,válida,,"1 F2P, 0 P2P"
+8aa55e96c1803610f4de1d31f6e35a990df01680,2026-10-02,Fix crash on TypeVar used as context manager in a with statement (#11510) (#11515),,pylint/checkers/typecheck.py,,,descartada,1,no cierra ninguna issue
+ed8bb8f293f5c7442620a18dcaf5d268994b017a,2026-10-02,Use `is_typing_member` to determine if a `typing.final` decorator is being used. (#11526),#11521,pylint/checkers/classes/class_checker.py pylint/checkers/unsupported_version.py pylint/checkers/utils.py,6,94,descartada,2,edita 3 ficheros de código
+2bc862cb24ad85712a30e08a2bd0af7290f2477d,2026-10-02,Revert confidence non nullable 11530 (#11532),#11530,pylint/checkers/base_checker.py pylint/interfaces.py pylint/lint/message_state_handler.py pylint/lint/pylinter.py pylint/message/message.py pylint/testutils/output_line.py pylint/testutils/unittest_linter.py,,,descartada,1,commit automático
+ff9047e82a89422bb5dfad5308e4aa22501ed313,2026-10-03,Fix unnecessary-negation false positive for set subclasses (#11513),,pylint/checkers/refactoring/not_checker.py,,,descartada,1,no cierra ninguna issue
+a5b05cf32b1c49531b56bdf7f9e8fadb4b652ade,2026-10-03,Honour --module-names in pyreverse's MermaidJS output (#11506),#10164,pylint/pyreverse/mermaidjs_printer.py,1,11,válida,,"1 F2P, 21 P2P"
+86e06e524dcef5a68e1b451ec7574bd0b01c0ce7,2026-10-03,Format integer statistics with diff_string in table_lines_from_stats (#11541),#11520,pylint/checkers/__init__.py,1,6,válida,,"2 F2P, 2 P2P"
+f3d4de48d094755f0275e3ae17792a635a1a9fc1,2026-10-03,Add regression tests for #9203 and #9306 (#11547),,,,,descartada,1,no cambia código de pylint/
+24e274194b20f0d8ba341fd1aafa6478baf40b06,2026-10-03,Add regression tests for #10609 and #10032 (#11507),,,,,descartada,1,no cambia código de pylint/
+a772825db880f796b29a81a07bacbe33f2f2f7f8,2026-10-03,Don't raise super-init-not-called or unused-argument in .pyi stub files (#11548),#9096 #9417,pylint/checkers/classes/class_checker.py pylint/checkers/utils.py pylint/checkers/variables.py,4,20,descartada,2,edita 3 ficheros de código
+eff060e8676cd1d2820f891ee48c3abc98f754be,2026-10-03,Fix useless-suppression false positive for line-too-long with a # in a string (#11447),#11440,pylint/checkers/format.py,3,27,válida,,"1 F2P, 0 P2P"
+7c3315cf610f28fc8667cbad42a5b8449e111b80,2026-10-03,Allow __main__ in module naming presets (#11538),,pylint/checkers/base/name_checker/naming_style.py,,,descartada,1,no cierra ninguna issue
+c5adf75496682aee95a27e32b26353c7d600161a,2026-10-03,Document TOML escaping for regular expressions (#11553),,,,,descartada,1,no cambia código de pylint/
+ed1c7cb881cda797d0be230d7b44a81bf77d9b23,2026-10-03,"Fix false positive attribute-defined-outside-init for classic property(fget, fset) setters (#11435)",#3325,pylint/checkers/classes/class_checker.py,2,33,válida,,"1 F2P, 0 P2P"
+44b6e57e8397fef87674d7932226bc66a7986f6e,2026-10-04,Avoid redefined-builtin for inherited parameter names (#11505),,pylint/checkers/variables.py pylint/config/callback_actions.py pylint/config/deprecation_actions.py pylint/testutils/_run.py,,,descartada,1,no cierra ninguna issue
+8a4be1b80c3c70a2ac29ba77ac7a9c4e25f1890a,2026-10-04,Fix unnecessary-ellipsis false positive for Protocol methods in conditional blocks (#11460),#11459,pylint/checkers/ellipsis_checker.py,1,3,válida,,"1 F2P, 0 P2P"
+0a5468f528ec816e29b1bc92a5a2aef7d6726081,2026-10-04,Add a regression test for #10422 (#11558),,,,,descartada,1,no cambia código de pylint/
+7db03e0ff9b293043403326752cafe3f27154d07,2026-10-04,Add a regression test for #10972,,,,,descartada,1,no cambia código de pylint/
+3eea3935f212aee48ff534d74ab08fa1760ffe03,2026-10-04,Add a regression test for #10991,,,,,descartada,1,no cambia código de pylint/
+efea42d190a58ac0c6d23bca18dd0e295cc7b27d,2026-10-04,Add duplicate-PR and coverage rules to AGENTS.md,,,,,descartada,1,no cambia código de pylint/
+24f2c746e10488b7f63c5ca49d12d0835d71db47,2026-10-04,Move coverage configuration to pyproject.toml,,,,,descartada,1,no cambia código de pylint/
+5ee6932801d22f4b0a12ab9e1b7d25db47c6e6f9,2026-10-04,Measure branch coverage,,,,,descartada,1,no cambia código de pylint/
+9d452288fc93ac43e491401e13183b4ca6be8e2a,2026-10-04,Fix naming for all-caps callable aliases (#11172),,pylint/checkers/base/name_checker/checker.py,,,descartada,1,no cierra ninguna issue
+34594e02ecb3d9fb0cdb0bcf5df78947477c6f34,2026-10-04,Fix false positive ``useless-parent-delegation`` for modified keyword-only arguments (#11457),,pylint/checkers/classes/class_checker.py,,,descartada,1,no cierra ninguna issue
+cc950af94358716f5d1be9c8c6450984005482ae,2026-10-04,Pass the main commit to the pyreverse primer as a bare string (#11564),,,,,descartada,1,no cambia código de pylint/
+4aabf7bff69ed53d99f6d88188f88bbb265e5906,2026-10-04,Bump the github-actions group with 3 updates (#11568),,,,,descartada,1,commit automático
+cb8d2b59dc359d42508319232988d4d8a7fbc059,2026-10-04,Fix arguments-differ false positive for overload stubs in subclasses (#11425),#5264 #10186,pylint/checkers/classes/class_checker.py,3,13,válida,,"1 F2P, 0 P2P"
+05ccf090d7180d3620eb6cb3ecf2df5aa1a3ec95,2026-10-06,Fix ``unused-import`` for names used in a metaclass (#11569),#1630,pylint/checkers/variables.py,5,151,descartada,2,5 bloques de cambio
+13972382d73b606509672bf30bba16e9842ab01b,2026-10-06,Fix bare annotations hiding unbound names in exception paths (#11527),,pylint/checkers/variables.py,,,descartada,1,no cierra ninguna issue
+f68b512a4d6971a2bd69e8b07a8eb170135321a1,2026-10-06,[pre-commit.ci] pre-commit autoupdate (#11583),,,,,descartada,1,commit automático
+d090664a788b120daa66976cd92cfd1d67815cf2,2026-10-07,Look up the 'main' primer run by commit in the PR primer (#11588),,,,,descartada,1,no cambia código de pylint/
+fb38567efe3acf1969a4ad12cedd04bf34e067d1,2026-10-07,Lint 'main' in the PR primer when its 'main' run is not usable (#11589),,,,,descartada,1,no cambia código de pylint/
+0627ac599f116b45bf810d5f0b73e75d36b6930e,2026-10-07,Fix ``no-member`` false positive in a comprehension behind a false guard (#11578),#7240,pylint/checkers/typecheck.py,1,7,válida,,"1 F2P, 0 P2P"
+1a7845c3dd12ab1abe7fc4b530aa1f54feb11c55,2026-10-07,Fix `used-before-assignment` false positive for tuple targets in multi-item `with` (#11529),#7545,pylint/checkers/utils.py,1,18,válida,,"1 F2P, 0 P2P"
+ea1e1b518a3669106b41acbbd19ce60ff7751a7a,2026-10-07,Fix used-before-assignment false positive for walrus in comprehension condition (#11483),#9460,pylint/checkers/variables.py,2,53,válida,,"1 F2P, 0 P2P"
+39c08fbfa5d451bf410a78ec2bdced43b09cd18d,2026-10-07,Fix nested-min-max suggesting a non-equivalent splat for multi-sequence inner calls (#11593),,pylint/checkers/nested_min_max.py,,,descartada,1,no cierra ninguna issue
+276d0a622638a29e057e0f274a118478949ce0cd,2026-10-08,Fix false positive ``not-callable`` / ``not-an-iterable`` for code using ellipsis stubs (#11570),#8138 #9218 #9354 #10087,pylint/checkers/classes/special_methods_checker.py,2,7,descartada,3,4 tests fallan con gold
+7c9992f7d6d5640dae4f2aa1adab07bfeea5e2cb,2026-10-08,Document the ``no-header`` output format (#11599),#11595,pylint/lint/base_options.py,,,descartada,1,no cambia tests/
+1d73ad3c58fe90be9ef5c8df72009c0d758c28b3,2026-10-08,Fix used-before-assignment false positive for lambda parameters (#9126) (#11577),#9126,pylint/checkers/variables.py,1,17,válida,,"1 F2P, 0 P2P"
+d2ee61e16dfa3674dc93329caaf0d1c2185f4b55,2026-10-08,Clarify built-in design and optional McCabe checkers (#11605),,pylint/extensions/mccabe.rst,,,descartada,1,no cambia tests/
+1e5861d712c1936d937c04c47a8ebe449c9e2843,2026-10-08,Fix unexpected-keyword-arg false positive for pass-through decorators above a **kwargs decorator (#11517),,pylint/checkers/typecheck.py,,,descartada,1,no cierra ninguna issue
+306952a92cb3c9abebfe5e5d7687aa332697755a,2026-10-08,Fix unreachable false positive for raising generators (#11604),,pylint/checkers/base/basic_checker.py,,,descartada,1,no cierra ninguna issue
+86808dc60f5a2e4aeb44bc215af99be0de0d9a3e,2026-10-08,Fix pyreverse crash on classes with EmptyNode instance attrs (#11278),,pylint/pyreverse/inspector.py,,,descartada,1,no cierra ninguna issue
+78530ed7689b5814b4206926726b7fffd0223c75,2026-10-10,Fix IndexError when Enum __init__ has no arguments (#11608) (#11610),,pylint/checkers/typecheck.py,,,descartada,1,no cierra ninguna issue
+cbe0779a2229a65f6fb5dd180ed643e11a01cdfd,2026-10-10,Error when several output formats write to stdout (#11602),,pylint/config/callback_actions.py,,,descartada,1,no cierra ninguna issue
+8d86e624eeff1e775b3066bac2d5013ff14c6352,2026-10-10,Fix `used-before-assignment` false positive for names bound by an earlier target (#11594),#5955,pylint/checkers/utils.py,3,59,válida,,"2 F2P, 0 P2P"
+24eb2a9cb4a6abc475e9e03be9739a5d6fff17d8,2026-10-10,Fix duplicate-code crash when min-similarity-lines is 0 (#11626),#11625,pylint/checkers/symilar.py,2,7,válida,,"1 F2P, 14 P2P"
+cb2f0ced4bfef4e254af0a7d8c3efc942279e2cb,2026-10-10,[pyreverse] Fix hang/RecursionError with --all-associated on classes rebuilt on each inference (#11620),#3602,pylint/pyreverse/diagrams.py,4,31,descartada,2,4 bloques de cambio
+5fd80be56f4371b8073ee1155e6d9e08043ab5fd,2026-10-10,Add visual indicator when score is below fail-under threshold  (#11087),,pylint/lint/pylinter.py,,,descartada,1,no cierra ninguna issue
+59ebe7fed7d7be9c179fcabc0b8047fa4ce28de1,2026-10-10,Ignore discard variable type redefinitions (#11546),,pylint/extensions/redefined_variable_type.py,,,descartada,1,no cierra ninguna issue
+b42d3deba26eefcd879a7e24a2c988b458aa15c6,2026-10-10,Add regression tests for three false positives that no longer occur (#11634),#9359 #9683 #9804,,,,descartada,1,no cambia código de pylint/
+4898321f0c4d3dfaf13f82f15197824226800e18,2026-10-10,Fix protected-access false positive through a subscripted generic base (#11628),#8600,pylint/checkers/classes/class_checker.py,1,10,válida,,"1 F2P, 0 P2P"
+637d733e8950476505ea50a7cf51c82d48f43a72,2026-10-10,Add message documentation shorthand redirects (#11580),,,,,descartada,1,no cambia código de pylint/
+f96d5a8304ccb28206b73667eee3e3a8f151fb94,2026-10-11,Fix arguments-differ false positive for positional-only parameters (#11573),#11567,pylint/checkers/classes/class_checker.py,3,17,descartada,3,test_patch no aplica
+c4b7f2443c70912310aa959210c5d8e580955782,2026-10-12,Drop support for Python 3.10,,,,,descartada,1,no cambia código de pylint/
+5214c41fc93f2034c94ab1f1c9f6ccb257e2d5bc,2026-10-12,Use enum.StrEnum for the documentation example types,,,,,descartada,1,no cambia código de pylint/
+dfe4dcaab71896ca92ea32611a00ec410b6c7734,2026-10-12,Remove the functional tests that only ran on Python 3.10,,,,,descartada,1,no cambia código de pylint/
+a9cbc40dec591d94aca640e7db179f79b11b1844,2026-10-12,Import tomllib directly now that Python 3.11 is the minimum,,pylint/config/arguments_manager.py pylint/config/config_file_parser.py pylint/config/find_default_config_files.py,,,descartada,1,no cierra ninguna issue
+bb46b459f7e194e82ec6289983737d3ef307d789,2026-10-12,Remove the PY311_PLUS constant,,pylint/constants.py,,,descartada,1,no cierra ninguna issue
+e9f39004d936671a5b44a3eaf5481186cc80f708,2026-10-12,Remove min_pyver=3.11 from the functional tests,,,,,descartada,1,no cambia código de pylint/
+9f4566698227d71a9969ff104880062a4003bf20,2026-10-13,[pre-commit.ci] pre-commit autoupdate (#11653),,,,,descartada,1,commit automático
+1a60ec1900af753ff8e6f6344a6bdedfa833ca58,2026-10-13,Fix AssertionError when enum_def is None in types checker (#11638) (#11639),,pylint/checkers/typecheck.py,,,descartada,1,no cierra ninguna issue
+e55ca1097ee5f3a10b2aa047abaa1f1d0179910f,2026-10-15,Ask once whether a node refers to a member of a module,,pylint/checkers/classes/class_checker.py pylint/checkers/unsupported_version.py pylint/checkers/utils.py pylint/checkers/variables.py,,,descartada,1,no cierra ninguna issue
+605a5ebef828d419a891a8033bccee9a4b9afa08,2026-10-15,Stop raising an exception at the end of every frame walk,,pylint/utils/utils.py,,,descartada,1,no cambia tests/
+8c7809729ade859eec77b75356ebb9ab95ca9c83,2026-10-15,Skip resolving the msgid again when filtering a message in add_message,,pylint/lint/pylinter.py,,,descartada,1,no cambia tests/
+2fc059187cdd6e9eb332f7b6747c183f111599c5,2026-10-16,Recognize a module bound by a dotted import in ``is_module_member`` (#11669),,pylint/checkers/utils.py,,,descartada,1,no cierra ninguna issue
+eb290e7b68de11920c7d062acf88772073ed4fd8,2026-10-18,Bump the github-actions group with 5 updates (#11686),,,,,descartada,1,commit automático
+7de4905b15f14125a5b478053d0c5a916391b6dd,2026-10-18,Bump the pip group with 2 updates (#11685),,,,,descartada,1,commit automático
+b9d542f25ad0809173d794f17c9a33867af2cceb,2026-10-18,Move ``REVERSED_COMPS`` to ``pylint.checkers.utils``,,pylint/checkers/utils.py pylint/extensions/comparison_placement.py,,,descartada,1,no cambia tests/
+a31f18e223f1da352cef2f0e50954878eb6368c8,2026-10-18,Recognize version guards however sys.version_info is spelled,,pylint/checkers/utils.py,,,descartada,1,no cierra ninguna issue
+f23636e911bf3199de027ffb72c402e30344ea9f,2026-10-18,Add invalid-lazy-import for PEP 810 imports Python rejects,,pylint/checkers/imports.py,,,descartada,1,no cierra ninguna issue
+3f41954eebc1be4fef6c48ac412eabf57c43bfce,2026-10-18,Report a lazy import when py-version is older than 3.15,,pylint/checkers/unsupported_version.py,,,descartada,1,no cierra ninguna issue
+72449ccb32b6e353e34afd5da8c2af8f458bdf4b,2026-10-19,Fix the errors reported by pyright (#11684),,pylint/checkers/classes/class_checker.py pylint/checkers/logging.py pylint/checkers/refactoring/implicit_booleaness_checker.py pylint/checkers/spelling.py pylint/checkers/strings.py pylint/checkers/symilar.py pylint/checkers/utils.py pylint/config/arguments_manager.py pylint/extensions/code_style.py pylint/lint/pylinter.py pylint/reporters/reports_handler_mix_in.py pylint/reporters/ureports/nodes.py,,,descartada,1,no cambia tests/
+5e998f68711a72c2df97d84ae77e752408b32a32,2026-10-20,[pre-commit.ci] pre-commit autoupdate (#11696),,,,,descartada,1,commit automático
+34bc7a2eeefca246360ac7d68e9bde79179b8518,2026-10-22,Write the GitHub release notes during the version bump,,,,,descartada,1,no cambia código de pylint/
+797840e1c003f11e4d163e3c3a154eda7faf8c56,2026-10-22,Add the new whatsnew page to the toctree of its major version,,,,,descartada,1,no cambia código de pylint/
+e2e14369c47885c2504777d535e3db3518abb012,2026-10-22,Link every issue a changelog entry refers to,,,,,descartada,1,no cambia código de pylint/
+c129ec3bc7c0d7f294660c203743ebd03bfc0e9a,2026-10-22,Turn the rst of the GitHub release notes into markdown,,,,,descartada,1,no cambia código de pylint/
+ea029ef32905a6fdb5ecd59c468eaa80bf0f3bc5,2026-10-22,Only update the primer commit pins for a minor release,,,,,descartada,1,no cambia código de pylint/
+12aea4ff1e84e5dd91a159716be67f9de2a7e498,2026-10-22,Keep an empty expected output specific to recent interpreters,,pylint/testutils/functional/lint_module_output_update.py,,,descartada,1,no cierra ninguna issue
+ea431fcc11c44912514881aea32f553fdb3db537,2026-10-22,Let tbump update the functional tests output without failing,,,,,descartada,1,no cambia código de pylint/
+e4a4d64a59e0b8f7b4ca821362fac846df7de3e4,2026-10-22,Generate the same configuration examples on every machine,,,,,descartada,1,no cambia código de pylint/
+d6c8de4943dc2ed3e39a5379e1fc48547b7aac3b,2026-10-22,Keep pylint editable when installing the test requirements,,,,,descartada,1,no cambia código de pylint/
+81f119013f2985b104c629a54cbb62823bd41335,2026-10-22,Refuse a direct dependency in the package metadata,,,,,descartada,1,no cambia código de pylint/
+e15a82ac312948ee7cb06ce0df13b0e4cd39c52b,2026-10-22,Remove already released fragments when merging back a maintenance branch,,,,,descartada,1,no cambia código de pylint/
+72a40fb947ed8a44f7fada3f973b9c4553815805,2026-10-22,Fix false positive dict-init-mutate for dictionary references,,pylint/extensions/dict_init_mutate.py,,,descartada,1,no cierra ninguna issue
+efa1954f6fda7e8932e2aea25a167f708aebea6c,2026-10-22,Fix used-before-assignment false positive for names shadowed by a later method (#11493),,pylint/checkers/variables.py,,,descartada,1,no cierra ninguna issue
+75bb6994c363e46c4cfbab269bbe41f95f85c379,2026-10-22,Include plugins from the command line in the generated config (#11700),,pylint/config/config_initialization.py,,,descartada,1,no cierra ninguna issue
+eb81d52ef2003ec0625ce2cc2565cd0315c4ba80,2026-10-22,docs: clarify logging format style option (#11710),,pylint/checkers/logging.py pylint/config/config_initialization.py,,,descartada,1,no cambia tests/
+fbafbbeeb4fc30861fe010757edb811681a9618d,2026-10-22,Update `invalid-envvar-default` to `flag os.environ.get` (#10507),,pylint/checkers/stdlib.py,,,descartada,1,no cierra ninguna issue
+7030f3e3ec58e4c1d1c046ca5eac1323d1df1660,2026-10-22,Corrected ungrouped-imports example by removing superfluous import (#11652),,,,,descartada,1,no cambia código de pylint/
+c5297c9805e091b11fcabf241e7b844f96fcad3f,2026-10-22,Escape backslashes in the generated reST documentation (#11557),,pylint/checkers/base_checker.py pylint/utils/utils.py,,,descartada,1,no cierra ninguna issue
+35a9de59e9e5dfbb1235ad35ce567a5ff951e237,2026-10-22,Fix duplicate messages from --load-plugins checkers with --jobs > 1 (#11703),#11701,pylint/config/config_initialization.py pylint/lint/pylinter.py,4,15,descartada,2,edita 2 ficheros de código
+4bcc991378f8f877df8b41a367288703809cbec4,2026-10-22,Fix crash in use-maxsplit-arg on non-name loop assignment targets (#11676),,pylint/checkers/refactoring/recommendation_checker.py,,,descartada,1,no cierra ninguna issue
+e43eb882155a8b230cedd4ca6ae75ef0d6eea333,2026-10-23,"Visit async for and async with in the basic, refactoring and variables checkers (#11417)",,pylint/checkers/base/basic_checker.py pylint/checkers/base/basic_error_checker.py pylint/checkers/refactoring/refactoring_checker.py pylint/checkers/variables.py pylint/extensions/redefined_loop_name.py,,,descartada,1,no cierra ninguna issue
+67030c1317387c7cd3289a0db179d34228d13d36,2026-10-23,"Do not report `too-few-public-methods` for `attr.s`, `attr.dataclass` and other attrs decorators (#11644)",#3732,pylint/checkers/design_analysis.py pylint/checkers/utils.py,4,22,descartada,2,edita 2 ficheros de código
+d77d3778d9e1ec749d49eb53b5813a5f85024cf7,2026-10-23,Fix using-constant-test false positive for methods with unknown decorators (#11698),#3484,pylint/checkers/base/basic_checker.py,2,31,válida,,"1 F2P, 0 P2P"
+7f8835485e92a3c39fecb18dbb27cea76997ceb7,2026-10-24,Add a regression test for #9556 (#11729),#9556,,,,descartada,1,no cambia código de pylint/
+a0eb08f72ae8d741fdf11c722a1793c0d8febd3e,2026-10-25,Report every copy of a duplicated block in ``duplicate-code`` (#11680),#11679,pylint/checkers/symilar.py,4,38,descartada,2,4 bloques de cambio
+5ae34658b4ec837bfdc0a0d0e6ce5fb459f656eb,2026-10-25,Fix false positive undefined-variable for walrus in comprehension with blank type annotation (#11647) (#11648),,pylint/checkers/variables.py,,,descartada,1,no cierra ninguna issue
+d99d11db1fc581110a13f6b63815bd1d4403213d,2026-10-25,Bump the github-actions group with 4 updates (#11738),,,,,descartada,1,commit automático
+1f0766403204ab8daf6b878f61dbaea8c5cc1ec3,2026-10-25,Fix module expansion crash when a namespace package also exists in site-packages (#11650),#10278,pylint/lint/expand_modules.py,2,26,válida,,"1 F2P, 11 P2P"
+352aa50ca6c35cb8b4f1c73e3b12da2250a89cb1,2026-10-25,"Require every message of For, With and FunctionDef visitors to handle the async form",,,,,descartada,1,no cambia código de pylint/
+d1b3cc02bf8104901630c39c9d0d2939d87ee760,2026-10-25,Count async for in too-many-branches,,pylint/checkers/design_analysis.py,,,descartada,1,no cierra ninguna issue
+9bae38c2870551110b9e04b8abc746b88770eda3,2026-10-25,Check async def in the lru_cache and singledispatch decorator checks,,pylint/checkers/stdlib.py,,,descartada,1,no cierra ninguna issue
+e006aa92a89be62d85365a09dc4fab45756eb0ed,2026-10-25,Check async def methods in bad-dunder-name,,pylint/extensions/dunder.py,,,descartada,1,no cierra ninguna issue
+c3d566dfe14c2fc1df0e6b253732a8d9023920cb,2026-10-25,Check async for in looping-through-iterator,,pylint/checkers/looping_iterator_checker.py,,,descartada,1,no cierra ninguna issue
+c7dcc95b514339df9182c55eeba210e6d645ea21,2026-10-25,Check async def in the refactoring checker's end-of-function checks,,pylint/checkers/refactoring/refactoring_checker.py,,,descartada,1,no cierra ninguna issue
+ce2d578643acfbe74ac005ed301aa1a67b11205d,2026-10-25,Only accept async dunder methods in async def for bad-dunder-name,,pylint/extensions/dunder.py,,,descartada,1,no cierra ninguna issue
+ec78d27eb048ae2740d728c78dd2e7e808ddbb0d,2026-10-25,Key the refactoring checker's return statements by function node,,pylint/checkers/refactoring/refactoring_checker.py,,,descartada,1,no cierra ninguna issue
+2749641403c93cba92476b81ccb9edb69ddf4064,2026-10-25,Track consider-using-with candidates per function,,pylint/checkers/refactoring/refactoring_checker.py,,,descartada,1,no cierra ninguna issue
+b58ab46b8d7758122b94d82b7ee012dc42c8e660,2026-10-25,Only report async dunder methods whose result Python cannot await,,pylint/extensions/dunder.py,,,descartada,1,no cierra ninguna issue
+2d34d00cd23de53e4f953296c9fc2c0e0ebf4b0c,2026-10-27,[pre-commit.ci] pre-commit autoupdate (#11742),,,,,descartada,1,commit automático
+278fc1bec30e8dba13b073e2b43dbb98daacc8cd,2026-10-27,Report invalid Pyreverse class targets without a traceback (#11711),#22,pylint/pyreverse/diadefslib.py pylint/pyreverse/main.py,4,53,descartada,2,edita 2 ficheros de código
+43fbbc87629dc0cc0ec3814ad00e78e3a828b799,2026-11-01,Simplify dict and set removals (#11772),,pylint/checkers/symilar.py pylint/extensions/docparams.py,,,descartada,1,no cambia tests/
+6909288b2bed530142f83abdb220a39eee2905c2,2026-11-02,Bump the github-actions group with 5 updates (#11774),,,,,descartada,1,commit automático
+79c8d0c9813b0c402c3890778c6d777b162dde8b,2026-11-03,[pre-commit.ci] pre-commit autoupdate (#11777),,,,,descartada,1,commit automático
+28588e26ada7815c287866d58e3c614cbd0963c8,2026-11-09,Do not print an empty spelling suggestion (#11798),,pylint/checkers/spelling.py,,,descartada,1,no cierra ninguna issue
+9736852717152e555ed8763e930d69862ceebac2,2026-11-09,[pre-commit.ci] pre-commit autoupdate (#11799),,,,,descartada,1,commit automático
+6187a9918b93153ae71ae4def042f5e35952770b,2026-11-10,Recommend `is` in the comparison-with-callable documentation (#11754),#7724,,,,descartada,1,no cambia código de pylint/
+b0d70144864c7a539fee0f4c4c86aca7bd3af730,2026-11-13,Correct configuration file discovery documentation (#11795),,,,,descartada,1,no cambia código de pylint/
+3724e405af3c0f4b0e09b0e870175e1967d41cb3,2026-11-14,Fix method-hidden for inferred properties (#11732),,pylint/checkers/classes/class_checker.py,,,descartada,1,no cierra ninguna issue
+2ca9b8c6fb6d4e77b4a2a22a29c971bcab05a052,2026-11-14,Guarantee deterministic recursive file discovery (#11230),,pylint/lint/expand_modules.py,,,descartada,1,no cierra ninguna issue
+4f515398c6775677811cbe29fbe8ff25ae5a64e1,2026-11-14,"Fix bad-dunder-name false positives for __prepare__, __mro_entries__, __buffer__, __release_buffer__ and __replace__ (#11793)",#11791,pylint/constants.py,2,5,válida,,"2 F2P, 0 P2P"
+29fec2dd031777413000a395c1caa58fbfe65224,2026-11-14,Fix crash in logging checker on a non-UTF-8 bytes format string (#11111),#10813,pylint/checkers/logging.py,1,5,válida,,"1 F2P, 0 P2P"
+45fb59aee6ecae5372de139eb2c686c9ce8e0248,2026-11-14,Add missing Python 3.14 stdlib deprecations (#11812),,pylint/checkers/imports.py pylint/checkers/stdlib.py,,,descartada,1,no cierra ninguna issue
+8402d01e758f133a84ec446661be579d96793ac9,2026-11-14,Fix false positive unreachable when terminating call is in compound lambda expr (#8567) (#11693),,pylint/checkers/utils.py,,,descartada,1,no cierra ninguna issue
+1d6a41917f352f90084ea8e5eef02af9bcb56126,2026-11-14,Fix score type annotations (#11829),,pylint/lint/pylinter.py pylint/reporters/json_reporter.py pylint/utils/linterstats.py,,,descartada,1,no cambia tests/
+d8c0b1e865da51b333ec4668cedb6a0bd92a256c,2026-11-15,Bump the github-actions group with 3 updates (#11830),,,,,descartada,1,commit automático
+094e55b8cfcc419251079bd3701aa49a60ed1c2b,2026-11-15,Only infer special method return values that are checked (#11802),,pylint/checkers/classes/special_methods_checker.py,,,descartada,1,no cambia tests/
+9ace8916cff8d9c2fffe7d3f5caf7e7c578efdf3,2026-11-17,[pre-commit.ci] pre-commit autoupdate (#11836),,,,,descartada,1,commit automático
+3883d7869bc9e7d279c6a5fea4b37c72b29b5f35,2026-11-17,docs: remove duplicated words in comments and docs (#11837),,,,,descartada,1,no cambia código de pylint/
+231df7f30a99fbbeb53504ec6eb03dedad2d45e6,2026-11-17,Fix implicit string concatenation detection on later lines (#11808),,pylint/checkers/strings.py,,,descartada,1,no cierra ninguna issue
+2b643e198c4ab87a8d53db51617e1167eab79047,2026-11-18,Detect list() calls without rendering every call as text,,pylint/checkers/refactoring/refactoring_checker.py,,,descartada,1,no cierra ninguna issue
+6c49178dd1c7a10c14d6ed06d6f78e50281c0f88,2026-11-18,Skip generated-members matching when none are configured,,pylint/checkers/typecheck.py,,,descartada,1,no cambia tests/
+c98853a5e62870641906636e5de7ea58a3727c02,2026-11-18,Skip the bidirectional unicode search on ASCII lines in UTF-8 files,,pylint/checkers/unicode.py,,,descartada,1,no cambia tests/
+18c1d6acfb6f93fda52e3ca2e684924bc0d3e63c,2026-11-18,Pre-filter tokens before checking for a trailing comma,,pylint/checkers/refactoring/refactoring_checker.py,,,descartada,1,no cierra ninguna issue
+f41e19d22bda5fa1ec7125b6cba082fc83580363,2026-11-18,Use a single flag to decide whether to check trailing commas,,pylint/checkers/refactoring/refactoring_checker.py,,,descartada,1,no cambia tests/
+c12f9fef99ae024717fc9544b044dcad836e3f98,2026-11-18,Keep ``#`` inside strings when duplicate-code ignores comments (#11682),,pylint/checkers/symilar.py,,,descartada,1,no cierra ninguna issue
+0fb77a0d01e65922215fb7b11ce6d96dc88fa0c6,2026-11-18,Fix consider-using-augmented-assign false positive on chained assignments (#11780),,pylint/extensions/code_style.py,,,descartada,1,no cierra ninguna issue
+2402c6dfcfef8a8ade012c6b465464420873da48,2026-11-18,Fix deprecated-class losing classes of modules listed for several versions (#11764),#11763,pylint/checkers/stdlib.py,1,4,descartada,3,sin FAIL_TO_PASS
+dc362420b8449a9ef692110cec652a4fc897b835,2026-11-18,Report no-member behind an if whose test can be false or true (#11782),#9405,pylint/checkers/typecheck.py,1,2,válida,,"1 F2P, 0 P2P"
+0fc9b32514ea6f4338eba0a9b09771339931689d,2026-11-18,Check TypeAlias/TypeVar in class bodies against their own naming styles (#11811),#11809,pylint/checkers/base/name_checker/checker.py,1,12,válida,,"1 F2P, 0 P2P"
+e158e949d037a2998a4fbd23bdc4e985410ccfcb,2026-11-18,Fix unused-import for names used in a union inside a string annotation (#11746),#8831,pylint/checkers/variables.py,1,4,válida,,"1 F2P, 0 P2P"
+120d9f3389af5093849be5dd25a2df74af5be9dd,2026-11-18,Replace pytest-benchmark with CodSpeed (#11831),,,,,descartada,1,no cambia código de pylint/
+f503a403ab82271236448d5a9de0b879b786410b,2026-11-18,Add regression tests for open issues already fixed on main (#11850),,,,,descartada,1,no cambia código de pylint/
+bb9046749d6adb0bb39cc25b02b01041bfc349c7,2026-11-18,Check that only_required_for_messages names registered messages,,pylint/checkers/design_analysis.py pylint/checkers/typecheck.py pylint/checkers/variables.py pylint/extensions/magic_value.py,,,descartada,1,no cierra ninguna issue
+b51a11e097fbdeebea16932460e48f32aea0293b,2026-11-18,Run the design checker's function visit and leave under the same messages,,pylint/checkers/design_analysis.py,,,descartada,1,no cierra ninguna issue
+b4f92acae0e292261eeec190c82f3d4d51515f7f,2026-11-19,Benchmark pylint's startup in CodSpeed simulation mode (#11853),,,,,descartada,1,no cambia código de pylint/
+2ea30584c494cacbff2f0641940be2aa69143e67,2026-11-20,Replace the pandas example of unnecessary-lambda with a map example (#11815),#9317,,,,descartada,1,no cambia código de pylint/
+c7997b765aa18b4c57d54eed597e413239106a00,2026-11-20,Fix Windows initializer path classification (#11615),,pylint/lint/expand_modules.py,,,descartada,1,no cierra ninguna issue
+0e638f00799fe82939e9cf364d38984c44c4e3b8,2026-11-20,Improve arguments-differ message when parameter totals match (#11132),,pylint/checkers/classes/class_checker.py,,,descartada,1,no cierra ninguna issue
+0cc44c22574481d8689e193135af011d78ecf077,2026-11-20,Fix a crash when the output stream cannot encode a message (#11672),,pylint/reporters/base_reporter.py,,,descartada,1,no cierra ninguna issue
