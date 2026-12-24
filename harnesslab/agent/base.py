@@ -35,6 +35,8 @@ class AgentTurn:
     stop_reason: str = ""
     tool_calls: list[dict] = field(default_factory=list)
     denied_tool_calls: list[dict] = field(default_factory=list)
+    infra_error: str = ""  # límite de uso o error de la API o del proceso: el intento se repite
+    resets_at: int | None = None  # cuándo se restablece el límite de uso (marca de tiempo Unix)
 
 
 @dataclass

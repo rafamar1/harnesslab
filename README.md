@@ -97,17 +97,30 @@ harnesslab plots   --run-id exp1
 
 Runs resume: attempts already saved in `runs/<id>/` are skipped.
 
+API limits and errors (usage limit reached, API errors, Claude Code process failures) are
+not saved as attempts: the attempt is retried from scratch after a wait (`[api]` in the
+configuration). If the usage limit resets too late or the retries run out, the run stops;
+launch the same command again to resume. Every event goes to `runs/<id>/progress.log`.
+
 ## Validity of the experiment
 
 - **Contamination:** only commits from 01/09/2026 to 20/11/2026, after the model's
   declared training cutoff (June 2026).
 - **Solution leakage:** the agent works on a copy of the repository *without
-  history* (the clone contains the solution commit); a hook rejects commands that
-  reach the network or name paths outside the copy, and denied attempts are logged.
-  The hook matches patterns in the tool inputs; it is not OS-level isolation, so a
-  command written to avoid those patterns would not be stopped.
-- **Same conditions:** same task prompt, same tools, no user settings
-  (`setting_sources=[]`), model pinned in the configuration.
+  history* (the clone contains the solution commit). Two layers keep it inside:
+  - Claude Code's Bash sandbox (`[isolation] sandbox`), enforced by the OS on every
+    command and the programs it starts: no network, and no reads of the home folder
+    (where the clone, `data/`, `runs/` and other attempts' sessions live) except the
+    task's Python environment and the attempt's own session folder. If the sandbox
+    cannot start, the attempt fails instead of running without it;
+  - a hook that rejects tool calls that reach the network or name paths outside the
+    copy, and logs every denial. It matches patterns, so on its own it is not OS-level
+    isolation.
+- **Same conditions:** same task prompt, same tools, same effort (`medium`, pinned),
+  model pinned in the configuration, and nothing from the user's account:
+  `setting_sources=[]` does not stop claude.ai connectors, auto memory or skills from
+  loading, so they are turned off separately (`ENABLE_CLAUDEAI_MCP_SERVERS=false`,
+  `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1`, `strict_mcp_config`, `skills=[]`).
 - **Separation of execution/metrics:** everything is saved in `runs/` and metrics are
   recomputed without calling the model again.
 

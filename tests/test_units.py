@@ -2,19 +2,31 @@
 
 from __future__ import annotations
 
+import asyncio
 import csv
+import os
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import pytest
 
-from harnesslab.agent.claude_sdk import NETWORK_RE, bash_escapes
-from harnesslab.config import HumanConfig
+from harnesslab.agent.base import SessionSpec
+from harnesslab.agent.claude_sdk import (
+    NETWORK_RE,
+    ClaudeSDKSession,
+    bash_escapes,
+    claude_session_dir,
+    make_guard,
+    sandbox_settings,
+)
+from harnesslab.config import ApiConfig, HumanConfig, IsolationConfig, ModelConfig, load_config
 from harnesslab.harness.human import should_escalate
 from harnesslab.harness.sensors import SensorResult, format_report, related_test_targets
 from harnesslab.harness.symbols import added_lines, check_symbols, collect_references
 from harnesslab.metrics.passk import mean_pass_at_k, pass_at_k
+from harnesslab.runner import InfraError, clean_stale_tmp, infra_wait
 from harnesslab.tasks.mining import Candidate, Screening, count_hunks
 from harnesslab.tasks.mining import test_targets as map_test_targets
 from harnesslab.tasks.model import Task
@@ -192,3 +204,99 @@ def test_funnel_counts_and_review(tmp_path):
     write_review_sheet(review, tasks, tmp_path / "revision")       # no borra lo anotado
     chosen, pending = final_tasks(tasks, review)
     assert [t.task_id for t in chosen] == ["t1"] and pending == []
+
+
+def test_claude_session_dir(tmp_path: Path, monkeypatch):
+    monkeypatch.setenv("CLAUDE_CONFIG_DIR", str(tmp_path / "cfg"))
+    ws = tmp_path / "harnesslab-ws-a_b" / "repo"
+    ws.mkdir(parents=True)
+    folder = claude_session_dir(ws)
+    assert folder.parent == tmp_path / "cfg" / "projects"
+    assert folder.name.endswith("-harnesslab-ws-a-b-repo")
+    assert all(c.isalnum() or c == "-" for c in folder.name)
+
+
+def test_guard_allows_only_own_session_dir(tmp_path: Path):
+    root = tmp_path / "repo"
+    root.mkdir()
+    projects = "/home/u/.claude/projects"  # fuera de /tmp, que el hook permite
+    own = f"{projects}/own"
+    denied: list[dict] = []
+    guard = make_guard(root, denied, (own,))
+
+    def decide(tool, **tool_input):
+        out = asyncio.run(guard({"tool_name": tool, "tool_input": tool_input}, None, None))
+        return "deny" if out else "allow"
+
+    assert decide("Read", file_path=f"{own}/tool-results/x.txt") == "allow"
+    assert decide("Bash", command=f"tail -15 {own}/tool-results/x.txt") == "allow"
+    assert decide("Read", file_path=f"{projects}/other/s.jsonl") == "deny"
+    assert decide("Bash", command=f"cat {projects}/other/s.jsonl") == "deny"
+    assert len(denied) == 2
+
+
+def test_sandbox_settings(tmp_path: Path):
+    venv = tmp_path / "env"
+    venv.mkdir()
+    exact = tmp_path / "cpython-3.13.18"
+    exact.mkdir()
+    link = tmp_path / "cpython-3.13"
+    link.symlink_to(exact)
+    (venv / "pyvenv.cfg").write_text(f"home = {link}/bin\nversion = 3.13\n")
+    ws = tmp_path / "ws"
+    ws.mkdir()
+    sb = sandbox_settings(ws, venv)
+    assert sb["enabled"] and not sb["allowUnsandboxedCommands"] and sb["failIfUnavailable"]
+    assert sb["network"]["allowedDomains"] == []
+    assert str(Path.home()) in sb["filesystem"]["denyRead"]
+    allow = sb["filesystem"]["allowRead"]
+    assert str(venv.resolve()) in allow and str(link) in allow and str(exact.resolve()) in allow
+    assert str(claude_session_dir(ws)) in allow
+
+
+def test_agent_options_isolate_the_account(tmp_path: Path):
+    pytest.importorskip("claude_agent_sdk")
+    spec = SessionSpec(workspace=tmp_path, prompt="p", python_bin_dir=tmp_path / "env" / "bin")
+    opts = ClaudeSDKSession(spec, ModelConfig(effort="medium"), IsolationConfig(sandbox=False))._options()
+    assert opts.env["ENABLE_CLAUDEAI_MCP_SERVERS"] == "false"
+    assert opts.env["CLAUDE_CODE_DISABLE_AUTO_MEMORY"] == "1"
+    assert opts.env["CLAUDE_CODE_EFFORT_LEVEL"] == "medium" and opts.effort == "medium"
+    assert opts.setting_sources == [] and opts.skills == [] and opts.strict_mcp_config
+    assert opts.sandbox is None
+    opts = ClaudeSDKSession(spec, ModelConfig(), IsolationConfig(sandbox=True))._options()
+    assert opts.sandbox["enabled"]
+
+
+def test_infra_wait():
+    api = ApiConfig(retry_wait_s=60, max_retries=2, max_wait_s=3600)
+    assert infra_wait(api, InfraError("api_error:529"), 0) == 60
+    assert infra_wait(api, InfraError("api_error:529"), 1) == 120
+    assert infra_wait(api, InfraError("api_error:529"), 2) is None
+    assert infra_wait(api, InfraError("rate_limit", resets_at=1000 + 600), 0, now=1000) == 660
+    assert infra_wait(api, InfraError("rate_limit", resets_at=1000 + 7200), 0, now=1000) is None
+
+
+def test_load_config_api_isolation_and_effort(tmp_path: Path):
+    cfg_dir = tmp_path / "config"
+    cfg_dir.mkdir()
+    path = cfg_dir / "x.toml"
+    path.write_text('samples = 3\n[model]\neffort = "low"\n[api]\npause_s = 2\n'
+                    "[isolation]\nsandbox = false\n")
+    cfg = load_config(path)
+    assert cfg.samples == 3 and cfg.model.effort == "low"
+    assert cfg.api.pause_s == 2 and cfg.isolation.sandbox is False
+    assert not hasattr(cfg, "seed")
+
+
+def test_clean_stale_tmp(tmp_path: Path, monkeypatch):
+    monkeypatch.setattr("tempfile.tempdir", str(tmp_path))
+    old = tmp_path / "harnesslab-ws-old"
+    new = tmp_path / "harnesslab-ws-new"
+    old_wt = tmp_path / "harnesslab-wt" / "abc-old"
+    for d in (old, new, old_wt):
+        d.mkdir(parents=True)
+    past = time.time() - 2 * 86400
+    os.utime(old, (past, past))
+    os.utime(old_wt, (past, past))
+    assert clean_stale_tmp(tmp_path / "no-repo") == 2
+    assert new.exists() and not old.exists() and not old_wt.exists()
