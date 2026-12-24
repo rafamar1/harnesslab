@@ -1,0 +1,16 @@
+diff --git a/pylint/checkers/refactoring/refactoring_checker.py b/pylint/checkers/refactoring/refactoring_checker.py
+index abb82be..b2ad37a 100644
+--- a/pylint/checkers/refactoring/refactoring_checker.py
++++ b/pylint/checkers/refactoring/refactoring_checker.py
+@@ -1181,7 +1181,10 @@ class RefactoringChecker(checkers.BaseTokenChecker):
+                 # (such as via Assign, AugAssign, etc).
+                 return
+ 
+-        if loop_node.target.name != name:
++        if (
++            not isinstance(loop_node.target, nodes.AssignName)
++            or loop_node.target.name != name
++        ):
+             return
+ 
+         if isinstance(node.frame(), nodes.AsyncFunctionDef):

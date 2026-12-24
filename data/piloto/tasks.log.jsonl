@@ -1,0 +1,14 @@
+{"commit": "fbf3eef4ff8f1acee51f2558f2b2104352dad4d0", "ok": false, "reason": "test_patch no aplica", "seconds": 0.0}
+{"commit": "a219ca3227524b017feab30a5f59118adaeb4eb5", "ok": true, "reason": "1 F2P, 0 P2P", "seconds": 3.0}
+{"commit": "caecb914f37607610e9a1d31b7eaeec8b9c273d2", "ok": true, "reason": "1 F2P, 0 P2P", "seconds": 2.5}
+{"commit": "d9b20de170c8195e2493dccbded9f229baeb885f", "ok": false, "reason": "test_patch no aplica", "seconds": 0.0}
+{"commit": "e9f5fac5326e07d53a4ed0269e6caa0050c0c31c", "ok": true, "reason": "1 F2P, 0 P2P", "seconds": 3.2}
+{"commit": "03eaf44a7fa3dc7831ff849215751862a5d00154", "ok": true, "reason": "3 F2P, 13 P2P", "seconds": 3.2}
+{"commit": "e4c969e56e772e3d4211714f0fecaff0c3f3ed24", "ok": true, "reason": "1 F2P, 0 P2P", "seconds": 3.0}
+{"commit": "de0d5554a18c4174dbebb4b9e556cf079df8276b", "ok": true, "reason": "1 F2P, 0 P2P", "seconds": 2.4}
+{"commit": "09d971227f53195f5cf216896ee3b450e96c627c", "ok": true, "reason": "3 F2P, 11 P2P", "seconds": 2.5}
+{"commit": "33dacd699d71a56761c9cd4005c1bcad1e44f8da", "ok": true, "reason": "1 F2P, 0 P2P", "seconds": 2.6}
+{"commit": "6517dc32a77353e807ebd2662c0908e00d155168", "ok": true, "reason": "1 F2P, 0 P2P", "seconds": 3.4}
+{"commit": "10ba50f6e8d7658cef2bbda26872f8dd5f61c227", "ok": true, "reason": "1 F2P, 0 P2P", "seconds": 2.6}
+{"commit": "46d7486dd3d1313165b901d52227037d14951495", "ok": true, "reason": "1 F2P, 0 P2P", "seconds": 3.6}
+{"commit": "5fccce7093f964b0b7a5c7f847e4e5754acc534b", "ok": false, "reason": "test_patch no aplica", "seconds": 0.0}

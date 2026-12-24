@@ -1,0 +1,104 @@
+{
+  "task_id": "pylint-11300",
+  "condition": "harness-human",
+  "sample": 0,
+  "model": "claude-opus-5-5",
+  "accepted": true,
+  "resolved": true,
+  "evaluation": {
+    "applied": true,
+    "resolved": true,
+    "f2p_passed": 1,
+    "f2p_total": 1,
+    "p2p_passed": 0,
+    "p2p_total": 0,
+    "failed_tests": [],
+    "seconds": 1.14
+  },
+  "usage": {
+    "input_tokens": 18,
+    "output_tokens": 2612,
+    "cache_read_tokens": 269401,
+    "cache_creation_tokens": 35645,
+    "cost_usd": 0.39153189999999993,
+    "duration_s": 35.435,
+    "api_duration_s": 28.678,
+    "turns": 10
+  },
+  "wall_s": 120.1,
+  "sensor_s": 76.3,
+  "human_s": 0,
+  "checks": [
+    {
+      "phase": "check-1",
+      "passed": true,
+      "sensors": [
+        {
+          "name": "patch_sanity",
+          "passed": true,
+          "findings": [],
+          "seconds": 0.0,
+          "skipped": false
+        },
+        {
+          "name": "syntax",
+          "passed": true,
+          "findings": [],
+          "seconds": 0.01,
+          "skipped": false
+        },
+        {
+          "name": "ruff",
+          "passed": true,
+          "findings": [],
+          "seconds": 0.18,
+          "skipped": false
+        },
+        {
+          "name": "symbols",
+          "passed": true,
+          "findings": [],
+          "seconds": 0.1,
+          "skipped": false
+        },
+        {
+          "name": "pylint_self",
+          "passed": true,
+          "findings": [],
+          "seconds": 0.24,
+          "skipped": false
+        },
+        {
+          "name": "related_tests",
+          "passed": true,
+          "findings": [],
+          "seconds": 75.77,
+          "skipped": false
+        }
+      ]
+    }
+  ],
+  "feedback_rounds": 0,
+  "interventions": [],
+  "tool_calls": 9,
+  "denied_tool_calls": [
+    {
+      "tool": "Bash",
+      "input": {
+        "command": "tail -15 /Users/rafaelmarquezgonzalez/.claude/projects/-private-var-folders-b0-p-0xbxv56njc2spt4y02q7h40000gn-T-harnesslab-ws-nmk0m-i0-repo/b288f321-5dd6-4e52-a2d6-17de2217074b/tool-results/b1lu43n2y.txt | grep -v \"^/Users\"",
+        "description": "Show end of output"
+      },
+      "reason": "Solo se permite trabajar dentro del repositorio de la tarea."
+    },
+    {
+      "tool": "Bash",
+      "input": {
+        "command": "printf 'def f():\\n    for a[i] in []:\\n        yield x\\n\\ndef g():\\n    for a.b in []:\\n        yield a\\n' > crash_tmp.py && python -m pylint crash_tmp.py --disable=all --enable=use-yield-from 2>&1 | grep -v -e \"^/Users\" -e \"Problem importing\"; rm crash_tmp.py; python -m pytest tests/test_functional.py -k yield_from -q 2>&1 | tail -3",
+        "description": "Reproduce in repo and run tests"
+      },
+      "reason": "Solo se permite trabajar dentro del repositorio de la tarea."
+    }
+  ],
+  "errors": [],
+  "patch_lines": 5
+}

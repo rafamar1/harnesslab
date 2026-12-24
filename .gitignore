@@ -1,6 +1,7 @@
 .envs/
 .venv/
-runs/
+runs/*
+!runs/piloto/
 *.egg-info/
 __pycache__/
 data/build.out

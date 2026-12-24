@@ -1,0 +1,41 @@
+{
+  "repo": "/Users/rafaelmarquezgonzalez/IdeaProjects/TFG-IntelliJ/pylint",
+  "tasks_file": "/Users/rafaelmarquezgonzalez/IdeaProjects/TFG-IntelliJ/harnesslab/data/piloto/tasks.jsonl",
+  "experiment_tasks": "/Users/rafaelmarquezgonzalez/IdeaProjects/TFG-IntelliJ/harnesslab/data/piloto/tasks.jsonl",
+  "runs_dir": "/Users/rafaelmarquezgonzalez/IdeaProjects/TFG-IntelliJ/harnesslab/runs",
+  "envs_dir": "/Users/rafaelmarquezgonzalez/IdeaProjects/TFG-IntelliJ/harnesslab/.envs",
+  "samples": 5,
+  "seed": 0,
+  "model": {
+    "model": "claude-opus-5-5",
+    "max_turns": 30,
+    "timeout_s": 900
+  },
+  "harness": {
+    "max_iterations": 3,
+    "sensors": [
+      "patch_sanity",
+      "syntax",
+      "ruff",
+      "symbols",
+      "pylint_self",
+      "related_tests"
+    ],
+    "related_tests_timeout_s": 600,
+    "functional_suite": true,
+    "baseline_posthoc_sensors": true
+  },
+  "human": {
+    "escalate_after_failed_iterations": 2,
+    "escalate_on_sensors": [
+      "related_tests",
+      "symbols"
+    ],
+    "max_interventions": 1
+  },
+  "carbon": {
+    "wh_per_1k_output_tokens": 1.0,
+    "wh_per_1k_input_tokens": 0.05,
+    "grid_g_co2_per_kwh": 150.0
+  }
+}

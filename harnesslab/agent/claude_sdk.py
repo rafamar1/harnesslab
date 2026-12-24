@@ -1,8 +1,10 @@
 """Sesión del agente con el Claude Agent SDK.
 
 Todas las condiciones usan las mismas herramientas y ningún ajuste de usuario
-(``setting_sources=[]``). Un hook ``PreToolUse`` bloquea la red y el acceso a rutas
-fuera de la copia de trabajo, y registra cada denegación.
+(``setting_sources=[]``). Un hook ``PreToolUse`` rechaza las órdenes que acceden a la
+red o nombran rutas fuera de la copia de trabajo, y registra cada denegación. El hook
+busca patrones en la entrada de las herramientas; no es un aislamiento del sistema
+operativo, así que una orden escrita para esquivar esos patrones no se detendría.
 """
 
 from __future__ import annotations

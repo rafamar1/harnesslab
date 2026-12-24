@@ -1,110 +1,118 @@
 # harnesslab
 
-Prototipo del TFG *Impacto del harness engineering sobre LLMs en el desarrollo de
+Prototype for the TFG *Impacto del harness engineering sobre LLMs en el desarrollo de
 software* (Rafael Márquez González, UOC, 2026-27).
 
-Ejecuta un agente de programación (Claude, a través del Claude Agent SDK) sobre tareas
-reconstruidas a partir de commits reales de [pylint](https://github.com/pylint-dev/pylint)
-en tres condiciones, con el mismo prompt y las mismas tareas:
+It runs a coding agent (Claude, through the Claude Agent SDK) on tasks
+rebuilt from real commits of [pylint](https://github.com/pylint-dev/pylint)
+under three conditions, with the same prompt and the same tasks:
 
-| Condición | Guías en el prompt de sistema | Sensores con realimentación | Persona |
+| Condition | Guides in the system prompt | Sensors with feedback | Human |
 |---|---|---|---|
-| `baseline` (codificación agéntica) | no | no (se pasan después solo para el análisis) | no |
-| `harness` | sí | sí, hasta `max_iterations` rondas | no |
-| `harness-human` | sí | sí | sí, si la política de escalado lo decide |
+| `baseline` (agentic coding) | no | no (they are run afterwards only for the analysis) | no |
+| `harness` | yes | yes, up to `max_iterations` rounds | no |
+| `harness-human` | yes | yes | yes, if the escalation policy decides so |
 
-y mide corrección (Pass@1, Pass@5, defectos no detectados, falsos rechazos), coste
-(tokens, USD, tiempo), esfuerzo humano y huella de carbono estimada.
+and measures correctness (Pass@1, Pass@5, undetected defects, false rejections), cost
+(tokens, USD, time), human effort and estimated carbon footprint.
 
-## Estructura
+## Structure
 
 ```
 harnesslab/
-  cli.py          comandos de consola
-  config.py       lectura de config/experiment.toml
-  runner.py       ejecución de las condiciones
-  tasks/          selección de tareas
-  agent/          Claude Agent SDK y simulador
-  harness/        guías, sensores y escalado
-  evaluation/     juez (tests ocultos)
-  metrics/        Pass@k, coste y CO2
-  report/         gráficas
-config/           configuración del experimento
-data/             tareas y registro de selección
-tests/            tests unitarios
+  cli.py          console commands
+  config.py       reads config/experiment.toml
+  runner.py       runs the conditions
+  tasks/          task selection
+  agent/          Claude Agent SDK session
+  harness/        guides, sensors and escalation
+  evaluation/     judge (hidden tests)
+  metrics/        Pass@k, cost and CO2
+  report/         plots
+config/           experiment configuration
+data/             tasks and selection log
+tests/            unit tests
 ```
 
-## Instalación
+## Installation
 
-Requisitos: Python 3.11+, git, [uv](https://docs.astral.sh/uv/) y el CLI de Claude Code
-(lo usa el Agent SDK).
+Requirements: Python 3.11+, git, [uv](https://docs.astral.sh/uv/) and the Claude Code CLI
+(used by the Agent SDK).
 
 ```bash
-git clone https://github.com/pylint-dev/pylint.git     # junto a harnesslab/
+git clone https://github.com/pylint-dev/pylint.git     # next to harnesslab/
 cd harnesslab
 uv venv && source .venv/bin/activate
 uv pip install -e ".[dev]"
-pytest -q                                              # tests del prototipo
+pytest -q                                              # prototype tests
 ```
 
-Cada tarea se ejecuta con el astroid que fija su commit; los entornos se crean solos
-en `.envs/` la primera vez.
+Each task runs with the astroid pinned by its commit; the environments are created
+automatically in `.envs/` the first time.
 
-## Selección de las tareas
+## Task selection
 
-Cuatro pasos, cada uno con una fuente publicada. Los tres primeros son scripts (git y
-pytest, sin IA); el cuarto lo hace el autor y queda anotado.
+Four steps, each one with a published source. The first three are scripts (git and
+pytest, no AI); the fourth is done by the author and recorded.
 
-| Paso | Qué se comprueba | Fuente |
+| Step | What is checked | Source |
 |---|---|---|
-| 1. Candidatos | commit no automático que cambia `pylint/` y `tests/` y cierra una issue ("Closes/Fixes/Resolves #N") | SWE-bench, etapa II |
-| 2. Tamaño | el parche de referencia edita 1 fichero, con 3 bloques de cambio como mucho, sin crear ni borrar ficheros | SWE-bench Lite |
-| 3. Validación | algún test pasa de fallar a pasar al aplicar el arreglo, y ninguno falla con él | SWE-bench, etapa III |
-| 4. Revisión | la issue está bien especificada y los tests no exigen detalles que la issue no da | SWE-bench Verified |
+| 1. Candidates | non-automatic commit that changes `pylint/` and `tests/` and closes an issue ("Closes/Fixes/Resolves #N") | SWE-bench, stage II |
+| 2. Size | the reference patch edits 1 file, with at most 3 change hunks, without creating or deleting files | SWE-bench Lite |
+| 3. Validation | some test goes from failing to passing when the fix is applied, and none fails with it | SWE-bench, stage III |
+| 4. Review | the issue is well specified and the tests do not require details the issue does not give | SWE-bench Verified |
 
-Ventana: commits de la rama principal del **01/09/2026 al 20/11/2026**, ambos incluidos.
+Window: commits on the main branch from **01/09/2026 to 20/11/2026**, both included.
 
 ```bash
 cd ../pylint && git checkout main && git pull && cd -
-harnesslab candidates     # pasos 1 y 2
-harnesslab build-tasks    # pasos 1-3
-harnesslab fetch-issues   # enunciados a partir de las issues
-# Para revisar a mano data/revision.csv
-harnesslab select         # paso 4
+harnesslab candidates     # steps 1 and 2
+harnesslab build-tasks    # steps 1-3
+harnesslab fetch-issues   # statements from the issues
+# Review data/revision.csv by hand
+harnesslab select         # step 4
 ```
 
-Si `build-tasks` se interrumpe, se puede relanzar sin repetir lo ya validado.
-`fetch-issues` usa la API de GitHub; con `GITHUB_TOKEN` el límite de peticiones es mayor.
+If `build-tasks` is interrupted, it can be relaunched without repeating what was already validated.
+`fetch-issues` uses the GitHub API; with `GITHUB_TOKEN` the request limit is higher.
 
-### Ficheros generados
+### Generated files
 
-- `data/tasks.jsonl`: tareas que superan los pasos 1-3.
-- `data/embudo.csv`: cada commit de la ventana, con el paso en que se descarta y el motivo.
-- `data/seleccion.json`: parámetros, commit de pylint usado y recuento por paso.
-- `data/revision.csv`: decisión (`incluir` o `excluir`) y motivo de cada tarea; en
-  `data/revision/` hay una ficha por tarea para revisarla.
-- `data/experiment_tasks.jsonl`: tareas finales del experimento.
+- `data/tasks.jsonl`: tasks that pass steps 1-3.
+- `data/embudo.csv`: every commit in the window, with the step where it is discarded and the reason.
+- `data/seleccion.json`: parameters, pylint commit used and count per step.
+- `data/revision.csv`: decision (`incluir` or `excluir`) and reason for each task; in
+  `data/revision/` there is one sheet per task to review it.
+- `data/experiment_tasks.jsonl`: final tasks of the experiment.
 
-## Experimento
+## Experiment
 
 ```bash
 harnesslab run baseline       --run-id exp1
 harnesslab run harness        --run-id exp1
-harnesslab run harness-human  --run-id exp1   # interactivo: pide pistas por consola
+harnesslab run harness-human  --run-id exp1   # interactive: asks for hints on the console
 harnesslab metrics --run-id exp1
 harnesslab plots   --run-id exp1
 ```
 
-Las ejecuciones se reanudan: los intentos ya guardados en `runs/<id>/` se saltan.
+Runs resume: attempts already saved in `runs/<id>/` are skipped.
 
-## Validez del experimento
+## Validity of the experiment
 
-- **Contaminación:** solo commits del 01/09/2026 al 20/11/2026, posteriores al corte de
-  entrenamiento declarado del modelo (junio de 2026).
-- **Fuga de la solución:** el agente trabaja en una copia del repositorio *sin
-  historial* (el clon contiene el commit de la solución); un hook bloquea la red y el
-  acceso a rutas fuera de la copia, y se registran los intentos denegados.
-- **Mismas condiciones:** mismo prompt de tarea, mismas herramientas, sin ajustes de
-  usuario (`setting_sources=[]`), modelo fijado en la configuración.
-- **Separación ejecución/métricas:** todo se guarda en `runs/` y las métricas se
-  recalculan sin volver a llamar al modelo.
+- **Contamination:** only commits from 01/09/2026 to 20/11/2026, after the model's
+  declared training cutoff (June 2026).
+- **Solution leakage:** the agent works on a copy of the repository *without
+  history* (the clone contains the solution commit); a hook rejects commands that
+  reach the network or name paths outside the copy, and denied attempts are logged.
+  The hook matches patterns in the tool inputs; it is not OS-level isolation, so a
+  command written to avoid those patterns would not be stopped.
+- **Same conditions:** same task prompt, same tools, no user settings
+  (`setting_sources=[]`), model pinned in the configuration.
+- **Separation of execution/metrics:** everything is saved in `runs/` and metrics are
+  recomputed without calling the model again.
+
+## License and authorship
+
+TFG (UOC). Rafael Marquez, 2026.
+
+The data in `data/` comes from [pylint](https://github.com/pylint-dev/pylint) and keeps its license (GPL-2.0-or-later).

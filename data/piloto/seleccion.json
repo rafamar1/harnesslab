@@ -1,0 +1,14 @@
+{
+  "since": "2026-08-01",
+  "until": "2026-08-31",
+  "branch": "main",
+  "pylint_head": "0cc44c22574481d8689e193135af011d78ecf077",
+  "last_commit_in_window": "b44f86ac89d7e885e6369c01460de3aa6781546f",
+  "counts": {
+    "commits": 84,
+    "paso1": 15,
+    "paso2": 14,
+    "paso3": 11,
+    "tareas": 11
+  }
+}
