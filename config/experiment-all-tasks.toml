@@ -1,0 +1,39 @@
+# Igual que experiment.toml, pero ejecuta las 31 tareas validadas (pasos 1-3), sin esperar a
+# la revisión manual (paso 4). Las que la revisión excluya no cuentan en las métricas.
+repo = "../pylint"            # clon de https://github.com/pylint-dev/pylint
+tasks_file = "data/tasks.jsonl"                    # tareas validadas (pasos 1-3 de la selección)
+experiment_tasks = "data/tasks.jsonl"              # las 31, antes de la revisión manual
+runs_dir = "runs"
+envs_dir = ".envs"
+samples = 5                   # muestras por tarea y condición (Pass@1 y Pass@5)
+
+[model]
+model = "claude-opus-5-5"     # versión fijada
+effort = "medium"             # fijado: el mismo en las tres condiciones
+max_turns = 30                # por mensaje al agente
+timeout_s = 900               # por mensaje al agente
+
+[harness]
+max_iterations = 3            # rondas de corrección guiadas por los sensores
+sensors = ["patch_sanity", "syntax", "ruff", "symbols", "pylint_self", "related_tests"]
+related_tests_timeout_s = 600
+
+[human]
+escalate_after_failed_iterations = 2
+escalate_on_sensors = ["related_tests", "symbols"]
+max_interventions = 1
+
+[api]
+pause_s = 10                  # pausa entre intentos
+retry_wait_s = 60             # espera ante un error de la API (se dobla en cada reintento)
+max_retries = 5
+max_wait_s = 21600            # si el límite de uso se restablece en más de 6 h, se para
+
+[isolation]
+sandbox = true                # sandbox de Bash de Claude Code, además del hook
+
+[carbon]
+# PENDIENTE: sustituir por factores con referencia publicada antes del experimento.
+wh_per_1k_output_tokens = 1.0
+wh_per_1k_input_tokens = 0.05
+grid_g_co2_per_kwh = 150.0
